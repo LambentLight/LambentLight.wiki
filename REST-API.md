@@ -177,3 +177,77 @@ It returns a 200 OK if the data folder was created, 400 Bad Request if the name 
     "message": "Folder with the same name already exists."
 }
 ```
+
+## GET /folders/{name}
+
+Gets the information of a specific data folder. Returns 200 OK if it was found or a 404 Not Found if not.
+
+**200 OK**
+
+```js
+{
+    "name": "My ESX Server",
+    "path": "C:\\ProgramData\\LambentLight\\data\\My ESX Server"
+}
+```
+
+**404 Not Found**
+
+```js
+{
+    "message": "No Data Folders were found with the specified Name."
+}
+```
+
+## GET /folders/{name}/resources
+
+Gets the resources installed for a specific data folder. Returns a 200 OK if the Data Folder was found or a 404 Not Found if not.
+
+You can set the **simple** query parameter to **1** to get a more lightweight version with just the resource names instead of the full info.
+
+**200 OK**
+
+Simple:
+
+```js
+[
+    "basic-gamemode",
+    "fivem-map-hipster"
+]
+```
+
+Normal:
+
+```js
+[
+    {
+        "name": "basic-gamemode",
+        "path": "C:\ProgramData\LambentLight\data\Oofis\resources\[gamemodes]\basic-gamemode",
+        "manifest": "C:\ProgramData\LambentLight\data\Oofis\resources\[gamemodes]\basic-gamemode\fxmanifest.lua"
+    },
+    {
+        "name": "fivem-map-hipster",
+        "path": "C:\ProgramData\LambentLight\data\Oofis\resources\[gamemodes]\[maps]\fivem-map-hipster",
+        "manifest": "C:\ProgramData\LambentLight\data\Oofis\resources\[gamemodes]\[maps]\fivem-map-hipster\fxmanifest.lua"
+    }
+]
+```
+
+## GET /servers
+
+Gets a list of the servers currently running.
+
+```js
+```
+
+## GET /servers/{name}
+
+Gets the process information of a server. Returns a 200 OK if it was found and a 404 Not Found if not.
+
+**404 Not Found**
+
+```js
+{
+    "message": "No Servers Running were found with the specified Name."
+}
+```

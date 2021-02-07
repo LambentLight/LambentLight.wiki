@@ -43,3 +43,40 @@ Updates the remote builds from the lists in the configuration. Returns the total
     "count": 230
 }
 ```
+
+### GET /builds/{name}
+
+Gets the information of a specific build.
+
+```js
+{
+    "name": "2410-1dd315b62c07d5571e0369e52b4987d01596d1b2",
+    "url": "https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/2410-1dd315b62c07d5571e0369e52b4987d01596d1b2/server.zip",
+    "is_ready": false
+}
+```
+
+### POST /builds/{name}
+
+Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Conflict is is already downloaded or 500 Internal Server Error if it could not be downloaded.
+
+**204 No Content**
+
+```js
+```
+
+**409 Conflict**
+
+```js
+{
+    "message": "Build is already Downloaded and Ready."
+}
+```
+
+**500 Internal Server Error**
+
+```js
+{
+    "message": "Error when downloading the build."
+}
+```

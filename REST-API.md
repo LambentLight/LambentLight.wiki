@@ -235,14 +235,41 @@ Normal:
 
 ## GET /servers
 
-Gets a list of the servers currently running.
+Gets a dictionary of the servers currently running, where the Data Folder name is the key and the Server information is the value.
 
 ```js
+{
+    "My Server": {
+        "pid": 13684,
+        "cpu": 1.5,
+        "mem": 59695104,
+        "build": {
+            "name": "2407-4e1082746b3fcf07a193f366bbaf922e0f139467",
+            "url": "https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/2407-4e1082746b3fcf07a193f366bbaf922e0f139467/server.zip",
+            "is_ready": true
+        }
+    }
+}
 ```
 
 ## GET /servers/{name}
 
-Gets the process information of a server. Returns a 200 OK if it was found and a 404 Not Found if not.
+Gets the process information of a specific server. Returns a 200 OK if it was found and a 404 Not Found if not.
+
+**200 OK**
+
+```js
+{
+    "pid": 13684,
+    "cpu": 1.5,
+    "mem": 59695104,
+    "build": {
+        "name": "2407-4e1082746b3fcf07a193f366bbaf922e0f139467",
+        "url": "https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/2407-4e1082746b3fcf07a193f366bbaf922e0f139467/server.zip",
+        "is_ready": true
+    }
+}
+```
 
 **404 Not Found**
 

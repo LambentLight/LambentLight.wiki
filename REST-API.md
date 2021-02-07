@@ -252,6 +252,71 @@ Gets a dictionary of the servers currently running, where the Data Folder name i
 }
 ```
 
+## PUT /servers
+
+Starts a new CFX Server. This endpoint takes a JSON Payload with the following information:
+
+* **folder**: The Data Folder name to use for the server
+* **build**: The Build ID to use
+
+If either **folder** or **build** is missing, a 400 Bad Request is sent with the error. If the Data Folder or Build is not present on the list, a 404 Not Found is sent. If the Data Folder is already being used by a CFX Server, a 409 is sent. If the Server was unable to be started by any other reason, 500 Internal Server Error is returned. If everything went well, a 201 Created is returned.
+
+**400 Bad Request**
+
+```js
+{
+    "message": "The Target Data Folder was not specified."
+}
+```
+
+or
+
+```js
+{
+    "message": "The Target Build was not specified."
+}
+```
+
+**404 Not Found**
+
+```js
+{
+    "message": "No Data Folders were found with the specified Name."
+}
+```
+
+or
+
+```js
+{
+    "message": "No Builds were found with the specified Name."
+}
+```
+
+**404 Not Found**
+
+```js
+{
+    "message": "No Data Folders were found with the specified Name."
+}
+```
+
+**409 Conflict**
+
+```js
+{
+    "message": "The Data Folder is already in use by a Server."
+}
+```
+
+**500 Internal Server Error**
+
+```js
+{
+    "message": "The reason why the server can't be started (there are multiple, this is just an example)."
+}
+```
+
 ## GET /servers/{name}
 
 Gets the process information of a specific server. Returns a 200 OK if it was found and a 404 Not Found if not.
@@ -269,6 +334,23 @@ Gets the process information of a specific server. Returns a 200 OK if it was fo
         "is_ready": true
     }
 }
+```
+
+**404 Not Found**
+
+```js
+{
+    "message": "No Servers Running were found with the specified Name."
+}
+```
+
+## DELETE /servers/{name}
+
+Stops a specific server. Returns a 204 No Content if it was stopped and 404 Not Found if it never existed.
+
+**204 No Content**
+
+```js
 ```
 
 **404 Not Found**

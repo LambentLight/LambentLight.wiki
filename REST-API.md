@@ -80,3 +80,24 @@ Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Con
     "message": "Error when downloading the build."
 }
 ```
+
+### DELETE /builds/{name}
+
+Deletes a specific build.
+
+If a server is using the build, a 409 Conflict is returned unless you send a JSON payload with **stop** set to **true**.
+
+Returns a 204 No Content on success.
+
+**204 No Content**
+
+```js
+```
+
+**409 Conflict**
+
+```js
+{
+    "message": "There are servers running with this Build."
+}
+```

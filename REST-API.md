@@ -46,7 +46,9 @@ Updates the remote builds from the lists in the configuration. Returns the total
 
 ## GET /builds/{name}
 
-Gets the information of a specific build.
+Gets the information of a specific build. Returns a 200 OK if it was found, 404 Not Found otherwise.
+
+**200 OK**
 
 ```js
 {
@@ -56,9 +58,17 @@ Gets the information of a specific build.
 }
 ```
 
+**404 Not Found**
+
+```js
+{
+    "message": "No Builds were found with the specified Name."
+}
+```
+
 ## POST /builds/{name}
 
-Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Conflict is is already downloaded or 500 Internal Server Error if it could not be downloaded.
+Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Conflict is is already downloaded, 500 Internal Server Error if it could not be downloaded or 404 Not Found if the build was not found on the list.
 
 **204 No Content**
 
@@ -81,13 +91,21 @@ Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Con
 }
 ```
 
+**404 Not Found**
+
+```js
+{
+    "message": "No Builds were found with the specified Name."
+}
+```
+
 ## DELETE /builds/{name}
 
 Deletes a specific build.
 
-If a server is using the build, a 409 Conflict is returned unless you send a JSON payload with **stop** set to **true**.
+If a server is using the build, you will be unable to delete it unless you tell that the servers should be stopped by sending a JSON payload with **stop** set to **true**.
 
-Returns a 204 No Content on success.
+Returns a 204 No Content on success, 409 Conflict if a server is using the build or 404 Not Found if it was not found.
 
 **204 No Content**
 
@@ -99,6 +117,14 @@ Returns a 204 No Content on success.
 ```js
 {
     "message": "There are servers running with this Build."
+}
+```
+
+**404 Not Found**
+
+```js
+{
+    "message": "No Builds were found with the specified Name."
 }
 ```
 

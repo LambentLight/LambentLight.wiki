@@ -34,7 +34,7 @@ Gets the current list of builds.
 ]
 ```
 
-### POST /builds
+## POST /builds
 
 Updates the remote builds from the lists in the configuration. Returns the total number of builds after.
 
@@ -44,7 +44,7 @@ Updates the remote builds from the lists in the configuration. Returns the total
 }
 ```
 
-### GET /builds/{name}
+## GET /builds/{name}
 
 Gets the information of a specific build.
 
@@ -56,7 +56,7 @@ Gets the information of a specific build.
 }
 ```
 
-### POST /builds/{name}
+## POST /builds/{name}
 
 Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Conflict is is already downloaded or 500 Internal Server Error if it could not be downloaded.
 
@@ -81,7 +81,7 @@ Downloads a build. Returns a 204 No Content if the build was downloaded, 409 Con
 }
 ```
 
-### DELETE /builds/{name}
+## DELETE /builds/{name}
 
 Deletes a specific build.
 

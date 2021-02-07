@@ -14,3 +14,32 @@ Gets the basic information of the LambentLight instance.
     "version": "3.0"
 }
 ```
+
+## GET /builds
+
+Gets the current list of builds.
+
+```js
+[
+    {
+        "name": "2410-1dd315b62c07d5571e0369e52b4987d01596d1b2",
+        "url": "https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/2410-1dd315b62c07d5571e0369e52b4987d01596d1b2/server.zip",
+        "is_ready": false
+    },
+    {
+        "name": "2409-8848a12ca87b9f979c784e62e7e2343ff096e02a",
+        "url": "https://runtime.fivem.net/artifacts/fivem/build_server_windows/master/2409-8848a12ca87b9f979c784e62e7e2343ff096e02a/server.zip",
+        "is_ready": false
+    }
+]
+```
+
+### POST /builds
+
+Updates the remote builds from the lists in the configuration. Returns the total number of builds after.
+
+```js
+{
+    "count": 230
+}
+```

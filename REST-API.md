@@ -101,3 +101,53 @@ Returns a 204 No Content on success.
     "message": "There are servers running with this Build."
 }
 ```
+
+## GET /folders
+
+Gets the list of Data Folders available.
+
+```js
+[
+    {
+        "name": "My ESX Server",
+        "path": "C:\\ProgramData\\LambentLight\\data\\My ESX Server"
+    },
+    {
+        "name": "My Freeroam Server",
+        "path": "C:\\ProgramData\\LambentLight\\data\\My Freeroam Server"
+    }
+}
+```
+
+## PUT /folders
+
+Creates a new Data Folder with the specified **name** on the JSON Payload.
+
+By default, it uses the [LambentLight/ServerData](https://github.com/LambentLight/ServerData) as a base. You can disable this behavior by sending **from_repo** set to **false**.
+
+It returns a 200 OK if the data folder was created, 400 Bad Request if the name is missing or 409 Conflict if a Data Folder exists with the same name.
+
+**200 OK**
+
+```js
+{
+    "name": "My Data Folder",
+    "path": "C:\\ProgramData\\LambentLight\\data\\My Data Folder"
+}
+```
+
+**400 Bad Request**
+
+```js
+{
+    "message": "The Data Folder Name was not specified."
+}
+```
+
+**409 Conflict**
+
+```js
+{
+    "message": "Folder with the same name already exists."
+}
+```

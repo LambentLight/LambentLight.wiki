@@ -257,7 +257,8 @@ Gets a dictionary of the servers currently running, where the Data Folder name i
 Starts a new CFX Server. This endpoint takes a JSON Payload with the following information:
 
 * **folder**: The Data Folder name to use for the server
-* **build**: The Build ID to use
+* **build**: A specific Build to use
+* **use_latest**: If the latest build should be used (takes precedence over **build**)
 
 If either **folder** or **build** is missing, a 400 Bad Request is sent with the error. If the Data Folder or Build is not present on the list, a 404 Not Found is sent. If the Data Folder is already being used by a CFX Server, a 409 is sent. If the Server was unable to be started by any other reason, 500 Internal Server Error is returned. If everything went well, a 201 Created is returned.
 

@@ -149,7 +149,7 @@ Gets the list of Data Folders available.
 
 Creates a new Data Folder with the specified **name** on the JSON Payload.
 
-By default, it uses the [LambentLight/ServerData](https://github.com/LambentLight/ServerData) as a base. You can disable this behavior by sending **from_repo** set to **false**.
+By default, it uses the [LambentLight/ServerData](https://github.com/LambentLight/ServerData) as a base. You can disable this behavior by sending **skip_resources** set to **true** on the JSON Payload.
 
 It returns a 200 OK if the data folder was created, 400 Bad Request if the name is missing or 409 Conflict if a Data Folder exists with the same name.
 

@@ -145,6 +145,16 @@ Gets the list of Data Folders available.
 }
 ```
 
+## POST /folders
+
+Updates the list of Folders. Returns the total number of Data Folders after.
+
+```js
+{
+    "count": 5
+}
+```
+
 ## PUT /folders
 
 Creates a new Data Folder with the specified **name** on the JSON Payload.

@@ -199,6 +199,10 @@ Gets the information of a specific data folder. Returns 200 OK if it was found o
 }
 ```
 
+## DELETE /folders/{name}
+
+Deletes the Data Folder. Returns a 204 No Content is everything went OK or a 500 Internal Server error if it failed.
+
 ## GET /folders/{name}/resources
 
 Gets the resources installed for a specific data folder. Returns a 200 OK if the Data Folder was found or a 404 Not Found if not.
